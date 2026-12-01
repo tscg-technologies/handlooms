@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | ABC Handlooms</title>
+  <meta name="description" content="Demonstration contact page and enquiry form for ABC Handlooms featuring fictional address, phone, email, and client-side JavaScript validation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="top-strip">
+    Portfolio Demonstration Website &bull; Fictional Brand: ABC Handlooms &bull; Heritage Indian Textiles
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="ABC Handlooms Home">
+        <span class="brand-logo__name">ABC Handlooms</span>
+        <span class="brand-logo__tag">Heritage Indian Weaves</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+          <li class="nav-item nav-item--dropdown">
+            <button type="button" class="nav-link nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+              <span>Collections</span>
+              <svg class="nav-dropdown-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <ul class="dropdown-menu" role="menu">
+              <li role="none"><a href="collections.html" class="dropdown-link" role="menuitem">All Collections</a></li>
+              <li class="dropdown-divider" role="separator"></li>
+              <li role="none"><a href="collections.html?category=handloom-sarees" class="dropdown-link" role="menuitem">Handloom Sarees</a></li>
+              <li role="none"><a href="collections.html?category=cotton-sarees" class="dropdown-link" role="menuitem">Cotton Sarees</a></li>
+              <li role="none"><a href="collections.html?category=silk-sarees" class="dropdown-link" role="menuitem">Silk Sarees</a></li>
+              <li role="none"><a href="collections.html?category=dress-materials" class="dropdown-link" role="menuitem">Traditional Dress Materials</a></li>
+              <li role="none"><a href="collections.html?category=handwoven-fabrics" class="dropdown-link" role="menuitem">Handwoven Fabrics</a></li>
+              <li role="none"><a href="collections.html?category=dupattas-stoles" class="dropdown-link" role="menuitem">Dupattas &amp; Stoles</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="craft.html" class="nav-link">Our Craft</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link is-active" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-enquiry aria-label="Open Enquiry Shortlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5a3 3 0 016 0v2"></path>
+          </svg>
+          <span class="bag-count" data-bag-count>0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="open-mobile-menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-nav__header">
+        <span class="brand-logo__name">ABC Handlooms</span>
+        <button type="button" class="icon-btn" id="close-mobile-menu" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <ul class="mobile-nav__list">
+        <li><a href="index.html" class="mobile-nav__link">Home</a></li>
+        <li><a href="about.html" class="mobile-nav__link">About Us</a></li>
+        <li>
+          <button type="button" class="mobile-nav__link" style="width:100%;" data-mobile-sub-toggle="mobile-collections-sub" aria-expanded="false">
+            <span>Collections</span><span>+</span>
+          </button>
+          <div class="mobile-sublist" id="mobile-collections-sub">
+            <a href="collections.html">All Collections</a>
+            <a href="collections.html?category=handloom-sarees">Handloom Sarees</a>
+            <a href="collections.html?category=cotton-sarees">Cotton Sarees</a>
+            <a href="collections.html?category=silk-sarees">Silk Sarees</a>
+            <a href="collections.html?category=dress-materials">Traditional Dress Materials</a>
+            <a href="collections.html?category=handwoven-fabrics">Handwoven Fabrics</a>
+            <a href="collections.html?category=dupattas-stoles">Dupattas &amp; Stoles</a>
+          </div>
+        </li>
+        <li><a href="craft.html" class="mobile-nav__link">Our Craft</a></li>
+        <li><a href="contact.html" class="mobile-nav__link">Contact</a></li>
+      </ul>
+      <a href="collections.html" class="btn btn--primary">Explore Collections</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-banner weave-bg">
+      <div class="container page-banner__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span aria-current="page">Contact Us</span>
+        </nav>
+        <h1>Connect With ABC Handlooms</h1>
+        <p>Test our interactive demonstration enquiry form or review our fictional showroom contact details.</p>
+      </div>
+    </section>
+
+    <section class="section section--ivory-pure">
+      <div class="container contact-grid">
+        <div class="contact-card reveal">
+          <span class="eyebrow">Sample Enquiry Form</span>
+          <h2>Send a Demonstration Enquiry</h2>
+          <div class="demo-notice-box">
+            <strong>Demonstration Notice:</strong> This is a demonstration form for client presentation. Submitting this form validates your input in the browser and does <strong>not</strong> send data to a real business or server.
+          </div>
+
+          <form id="contact-form" novalidate>
+            <div class="form-grid form-grid--2col">
+              <div class="form-field">
+                <label for="contact-name">Full Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="contact-name" name="name" class="form-input" placeholder="e.g. Aarav Sharma" required>
+                <span class="form-error" id="contact-name-error" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+                <input type="email" id="contact-email" name="email" class="form-input" placeholder="e.g. name@example.com" required>
+                <span class="form-error" id="contact-email-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--2col" style="margin-top: 0.75rem;">
+              <div class="form-field">
+                <label for="contact-phone">Phone Number <span aria-hidden="true">*</span></label>
+                <input type="tel" id="contact-phone" name="phone" class="form-input" placeholder="e.g. +91 98765 43210" required>
+                <span class="form-error" id="contact-phone-error" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+                <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="e.g. Silk Saree Demo Enquiry" required>
+                <span class="form-error" id="contact-subject-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field" style="margin-top: 0.75rem;">
+              <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" rows="5" class="form-textarea" placeholder="Write your sample enquiry message here..." required></textarea>
+              <span class="form-error" id="contact-message-error" role="alert"></span>
+            </div>
+
+            <div style="margin-top: 1.25rem;">
+              <button type="submit" class="btn btn--primary">Submit Demo Enquiry</button>
+            </div>
+
+            <div class="form-status" id="contact-form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="contact-info-box reveal">
+          <span class="eyebrow">Fictional Showroom</span>
+          <h2>Demo Contact Details</h2>
+          <p style="margin-top: 0.65rem; font-size: 0.94rem;">
+            The details below are strictly fictional placeholders provided for portfolio demonstration.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-item__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+              </div>
+              <div>
+                <strong>Demo Business Address</strong>
+                <p style="font-size: 0.9rem;">124 Heritage Looms Lane, Demo Textile District, Jaipur, Rajasthan 302001 (Fictional Address)</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-item__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.4-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.8 2.1z"></path></svg>
+              </div>
+              <div>
+                <strong>Demo Phone Number</strong>
+                <p style="font-size: 0.9rem;">+91 00000 12345 (Fictional Demo Number)</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-item__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+              </div>
+              <div>
+                <strong>Demo Email Address</strong>
+                <p style="font-size: 0.9rem;">hello@abchandlooms.example</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem;">
+            <div class="media-frame media-frame--wide">
+              <img src="assets/images/Google_Flow_Images/contact-showroom.webp" alt="ABC Handlooms demonstration showroom gallery interior with folded sarees" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <span class="brand-logo__name">ABC Handlooms</span>
+          <span class="brand-logo__tag">Heritage Indian Weaves</span>
+        </a>
+        <p class="footer-desc">
+          A fictional Indian handloom showcase celebrating traditional sarees, handwoven yardage, and timeless artisan textile heritage.
+        </p>
+        <div class="social-links" aria-label="Demo Social Media Links">
+          <a href="#" class="social-link" aria-label="Instagram (Demo)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook (Demo)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Pinterest (Demo)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"></circle><path d="M8 20l4-9m0 0a3 3 0 115.5 1.5c-.8 1.5-2.5 2-4 1.5"></path></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="craft.html">Our Craft</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Collections</h3>
+        <ul class="footer-links">
+          <li><a href="collections.html?category=handloom-sarees">Handloom Sarees</a></li>
+          <li><a href="collections.html?category=cotton-sarees">Cotton Sarees</a></li>
+          <li><a href="collections.html?category=silk-sarees">Silk Sarees</a></li>
+          <li><a href="collections.html?category=dress-materials">Traditional Dress Materials</a></li>
+          <li><a href="collections.html?category=handwoven-fabrics">Handwoven Fabrics</a></li>
+          <li><a href="collections.html?category=dupattas-stoles">Dupattas &amp; Stoles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Demo Contact Info</h3>
+        <ul class="footer-links">
+          <li>124 Heritage Looms Lane, Demo Textile District, Jaipur 302001 (Fictional Address)</li>
+          <li>Phone: +91 00000 12345 (Demo)</li>
+          <li>Email: hello@abchandlooms.example</li>
+          <li>Hours: Mon &ndash; Sat, 10:00 AM &ndash; 7:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ABC Handlooms. Fictional Portfolio Demonstration Website.</p>
+      <p>All product details, prices, and contact info are illustrative demo content.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="enquiry-drawer-backdrop" aria-hidden="true">
+    <aside class="enquiry-drawer" role="dialog" aria-modal="true" aria-label="Enquiry Shortlist">
+      <div class="enquiry-drawer__header">
+        <h3 style="margin:0;">Enquiry Shortlist (Demo)</h3>
+        <button type="button" class="icon-btn" id="close-enquiry-drawer" aria-label="Close Enquiry Shortlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="enquiry-drawer__body" id="enquiry-drawer-items"></div>
+      <div class="enquiry-drawer__footer">
+        <p style="font-size: 0.78rem; color: var(--color-muted); margin-bottom: 0.85rem;">Demonstration shortlist only. No online payment or real order placement.</p>
+        <a href="contact.html" id="enquiry-proceed-link" class="btn btn--primary" style="width:100%;">Proceed to Enquiry Form</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="floating-cta-stack" aria-label="Quick Contact Actions">
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"></path></svg>
+    </button>
+    <a href="tel:+910000012345" class="floating-cta-btn floating-cta-btn--call" aria-label="Call ABC Handlooms (Demo)">
+      <span class="floating-cta-btn__tooltip">Call Us (Demo)</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.4-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.8 2.1z"></path></svg>
+    </a>
+    <a href="https://wa.me/910000012345?text=Hello%20ABC%20Handlooms%2C%20I%20would%20like%20to%20enquire%20about%20your%20handloom%20collections%20(Demo)." target="_blank" rel="noopener noreferrer" class="floating-cta-btn floating-cta-btn--whatsapp" aria-label="Chat on WhatsApp (Demo)">
+      <span class="floating-cta-btn__tooltip">WhatsApp (Demo)</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.89 6.99c0 5.46-4.44 9.9-9.88 9.9zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+    </a>
+  </div>
+
+  <script defer src="assets/js/products.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</body>
+</html>
